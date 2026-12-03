@@ -1,192 +1,199 @@
-# Sistem POS Apotek
 
-Sistem Point of Sale (POS) untuk apotek dengan PHP PDO dan hak akses multi-role.
+# Sistem Inventaris Barang
+
+Sistem Informasi Inventaris Barang berbasis web menggunakan PHP dan MySQL untuk membantu pengelolaan data barang, kategori, stok, pembelian, dan laporan inventaris.
 
 ## Fitur
 
 ### 🔐 Sistem Autentikasi
-- Login dengan username dan password
-- 3 level akses: Admin, Kasir, Gudang
-- Session management yang aman
+- Login menggunakan username dan password
+- Pengelolaan sesi pengguna
+- Hak akses pengguna sesuai role
 
-### 👨‍💼 Admin
-- Dashboard dengan statistik lengkap
-- Manajemen user (CRUD)
-- Manajemen kategori obat
-- Manajemen supplier
+### 👨‍💼 Dashboard
+- Menampilkan ringkasan informasi inventaris
+- Statistik data barang
+- Informasi stok barang
+- Ringkasan aktivitas inventaris
+
+### 📦 Manajemen Barang
+- Menampilkan data barang
+- Menambahkan barang baru
+- Mengubah data barang
+- Menghapus data barang
+- Mengelola informasi stok dan harga
+
+### 🗂️ Manajemen Kategori
+- Menampilkan kategori barang
+- Menambahkan kategori
+- Mengubah kategori
+- Menghapus kategori
+
+### 🏢 Manajemen Vendor
+- Mengelola data vendor
+- Menambahkan vendor
+- Mengubah data vendor
+- Menghapus data vendor
+
+### 📥 Manajemen Pembelian
+- Mengelola data pembelian barang
+- Mencatat barang masuk
+- Melihat riwayat pembelian
+- Menampilkan laporan pembelian
+
+### 📊 Laporan
 - Laporan penjualan
-- Akses ke semua fitur
-
-### 🛒 Kasir
-- Dashboard dengan statistik penjualan
-- Point of Sale (POS) dengan interface modern
-- Pencarian obat otomatis
-- Perhitungan PPN otomatis
-- Cetak struk transaksi
-- Laporan penjualan
-
-### 📦 Gudang
-- Dashboard dengan statistik stok
-- Manajemen data obat (CRUD)
-- Sistem pembelian dari supplier
-- Manajemen stok dengan alert
-- Penyesuaian stok manual
+- Laporan pembelian
+- Informasi data inventaris
 
 ## Instalasi
 
 ### 1. Persyaratan Sistem
 - PHP 7.4 atau lebih baru
-- MySQL 5.7 atau lebih baru
-- Web server (Apache/Nginx)
-- PDO MySQL extension
+- MySQL
+- Laragon atau web server Apache
+- Browser
+- Visual Studio Code (opsional)
 
-### 2. Setup Database
-1. Buat database MySQL dengan nama `pos_apotek`
-2. Import file `database/schema.sql` ke database
-3. Konfigurasi koneksi database di `config/database.php`
+### 2. Persiapan Proyek
+1. Salin folder proyek ke `C:\laragon\www`.
+2. Pastikan folder proyek bernama `inventaris_barang`.
+3. Jalankan Laragon.
+4. Aktifkan Apache dan MySQL.
 
-### 3. Konfigurasi
-Edit file `config/database.php`:
-```php
-private $host = 'localhost';
-private $db_name = 'pos_apotek';
-private $username = 'root';
-private $password = '';
-```
+### 3. Setup Database
+1. Buka phpMyAdmin.
+2. Buat database dengan nama `inventaris_barang`.
+3. Import file SQL dari folder `database`.
+4. Pastikan tabel berhasil dibuat.
 
-### 4. Akses Sistem
-- URL: `http://localhost/pos_apotek/`
-- Otomatis redirect ke halaman login
+### 4. Konfigurasi Database
+Buka file `config/database.php` atau file konfigurasi database yang digunakan proyek.
 
-## Akun Default
+Sesuaikan koneksi database dengan pengaturan Laragon:
+- Host: localhost
+- Username: root
+- Password: kosong (default Laragon)
 
-| Username | Password | Role  | Akses |
-|----------|----------|-------|-------|
-| admin    | password | Admin | Semua fitur |
-| kasir1   | password | Kasir | POS dan laporan |
-| gudang1  | password | Gudang| Obat dan stok |
+Pastikan nama database sesuai dengan database yang digunakan.
+
+### 5. Akses Sistem
+Buka browser dan akses:
+
+`http://localhost/inventaris_barang/`
 
 ## Struktur File
 
-```
-pos_apotek/
+```text
+inventaris_barang/
 ├── assets/
 │   └── css/
-│       └── style.css          # CSS utama
+│       ├── dynamic.php
+│       └── style.css
 ├── config/
-│   ├── config.php             # Konfigurasi umum
-│   └── database.php           # Koneksi database
+│   ├── config.php
+│   └── database.php
 ├── database/
-│   └── schema.sql             # Database schema
+│   ├── inventaris_barang.sql
+│   └── schema.sql
 ├── models/
-│   ├── User.php               # Model user
-│   ├── Obat.php               # Model obat
-│   ├── Penjualan.php          # Model penjualan
-│   ├── Pembelian.php          # Model pembelian
-│   ├── KategoriObat.php       # Model kategori
-│   └── Supplier.php           # Model supplier
-├── index.php                  # Halaman utama
-├── login.php                  # Halaman login
-├── logout.php                 # Logout
-├── dashboard.php              # Dashboard
-├── obat.php                   # CRUD obat
-├── penjualan.php              # POS kasir
-├── struk.php                  # Cetak struk
-├── pembelian.php              # Pembelian gudang
-├── stok.php                   # Manajemen stok
-├── laporan_penjualan.php      # Laporan penjualan
-├── kategori.php               # CRUD kategori
-├── supplier.php               # CRUD supplier
-├── users.php                  # CRUD user
-└── unauthorized.php           # Halaman akses ditolak
+│   ├── Barang.php
+│   ├── Customer.php
+│   ├── KategoriBarang.php
+│   ├── Pembelian.php
+│   ├── Pengaturan.php
+│   ├── Penjualan.php
+│   ├── User.php
+│   └── Vendor.php
+├── barang.php
+├── customer.php
+├── dashboard.php
+├── index.php
+├── install.php
+├── kategori.php
+├── laporan_pembelian.php
+├── laporan_penjualan.php
+├── login.php
+├── logout.php
+├── pembelian.php
+├── pengaturan.php
+└── penjualan.php
 ```
 
 ## Fitur Teknis
 
 ### 🔒 Keamanan
-- Password hashing dengan `password_hash()`
-- Input sanitization dengan `htmlspecialchars()`
-- SQL injection prevention dengan PDO prepared statements
-- Role-based access control
+- Autentikasi pengguna
+- Pengelolaan session
+- Validasi input
+- Pembatasan akses halaman
 
 ### 💾 Database
-- Normalized database design
-- Foreign key constraints
-- Auto-generated transaction numbers
-- Audit trail dengan timestamps
+- Menggunakan MySQL
+- Koneksi database melalui PHP
+- Penyimpanan data inventaris
+- Pengelolaan data barang dan transaksi
 
 ### 🎨 Interface
-- Responsive design
-- Modern CSS dengan grid dan flexbox
-- Interactive JavaScript untuk POS
-- Print-friendly receipt design
-
-### 📊 Laporan
-- Filter berdasarkan tanggal
-- Summary statistik
-- Export ke PDF (struk)
-- Real-time dashboard updates
+- Tampilan berbasis web
+- Menggunakan HTML dan CSS
+- JavaScript untuk interaksi halaman
+- Tampilan yang mudah digunakan
 
 ## Cara Penggunaan
 
 ### 1. Login
-- Buka `http://localhost/pos_apotek/`
-- Gunakan akun default atau yang dibuat admin
+- Buka halaman aplikasi.
+- Masukkan username dan password.
+- Masuk ke dashboard.
 
-### 2. Kasir - Transaksi Penjualan
-1. Masuk ke menu "Penjualan"
-2. Cari obat dengan mengetik di search box
-3. Klik obat untuk menambah ke keranjang
-4. Atur jumlah dengan tombol +/- atau input manual
-5. Masukkan jumlah bayar
-6. Klik "Proses Transaksi"
-7. Struk akan otomatis dicetak
+### 2. Mengelola Barang
+- Buka menu Data Barang.
+- Tambahkan data barang.
+- Lengkapi informasi barang.
+- Simpan data.
 
-### 3. Gudang - Pembelian Obat
-1. Masuk ke menu "Pembelian"
-2. Pilih supplier dan tanggal
-3. Tambah item obat dengan jumlah dan harga
-4. Simpan pembelian
-5. Klik "Terima" untuk update stok
+### 3. Mengelola Kategori
+- Buka menu Kategori.
+- Tambahkan atau ubah kategori barang.
+- Simpan perubahan.
 
-### 4. Admin - Manajemen
-1. Buat user baru di "Manajemen User"
-2. Kelola kategori di "Kategori Obat"
-3. Kelola supplier di "Supplier"
-4. Lihat laporan di "Laporan Penjualan"
+### 4. Mengelola Pembelian
+- Buka menu Pembelian.
+- Masukkan data pembelian.
+- Simpan transaksi.
+
+### 5. Melihat Laporan
+- Buka menu laporan.
+- Pilih laporan yang ingin dilihat.
+- Periksa informasi transaksi.
 
 ## Troubleshooting
 
 ### Database Connection Error
-- Pastikan MySQL service running
-- Check username/password di `config/database.php`
-- Pastikan database `pos_apotek` sudah dibuat
+- Pastikan MySQL aktif.
+- Periksa konfigurasi database.
+- Pastikan nama database sudah benar.
 
-### Permission Denied
-- Pastikan web server memiliki akses read/write ke folder
-- Check file permissions (755 untuk folder, 644 untuk file)
+### Halaman Tidak Bisa Dibuka
+- Pastikan Apache aktif.
+- Periksa lokasi folder proyek.
+- Pastikan alamat localhost sudah benar.
 
-### CSS Tidak Load
-- Pastikan path ke `assets/css/style.css` benar
-- Check browser console untuk error
+### CSS Tidak Muncul
+- Periksa lokasi file CSS.
+- Pastikan pemanggilan file CSS benar.
+- Periksa kembali browser.
 
 ## Pengembangan
 
-### Menambah Fitur Baru
-1. Buat model di folder `models/`
-2. Buat controller/view di root
-3. Update sidebar navigation
-4. Update role permissions di `requireRole()`
-
-### Custom Styling
-- Edit `assets/css/style.css`
-- Gunakan CSS Grid dan Flexbox
-- Responsive design untuk mobile
+Pengembangan aplikasi dilakukan secara bertahap dengan menyesuaikan kebutuhan sistem inventaris barang.
 
 ## Lisensi
 
-Project ini dibuat untuk keperluan pembelajaran dan dapat digunakan secara bebas.
+Proyek ini dibuat untuk keperluan pembelajaran dan pengembangan aplikasi web.
 
-## Support
+## Repository
 
-Untuk pertanyaan atau bug report, silakan buat issue di repository atau hubungi developer.
+GitHub:
+https://github.com/biaaa-12/inventaris_barang
